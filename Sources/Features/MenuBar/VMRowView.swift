@@ -5,6 +5,7 @@ struct VMRowView: View {
     @ObservedObject var viewModel: ProxmoxViewModel
 
     @State private var isHovered = false
+    @State private var isShowingDeleteAlert = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -20,6 +21,14 @@ struct VMRowView: View {
         .onHover { isHovered = $0 }
         .onTapGesture { viewModel.openVMInBrowser(vm) }
         .help("Open in Web Browser")
+        .alert(deleteAlertTitle, isPresented: $isShowingDeleteAlert) {
+            Button("Delete", role: .destructive) {
+                Task { await viewModel.deleteVM(vm) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(deleteAlertMessage)
+        }
     }
 
     private var icon: some View {
@@ -145,8 +154,35 @@ struct VMRowView: View {
                 }
                 .buttonStyle(.plain)
                 .help(vm.isRunning ? "Stop (Shutdown)" : "Start")
+
+                Button {
+                    isShowingDeleteAlert = true
+                } label: {
+                    Image(systemName: "trash.fill")
+                        .font(.system(size: 10))
+                        .foregroundColor(.adaptiveRed)
+                        .frame(width: 20, height: 20)
+                        .background(Color.primary.opacity(0.1))
+                        .clipShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .disabled(vm.isRunning)
+                .opacity(vm.isRunning ? 0.45 : 1)
+                .help(vm.isRunning ? "Stop before deleting" : deleteHelpText)
             }
         }
+    }
+
+    private var deleteAlertTitle: String {
+        vm.type == "lxc" ? "Delete Container?" : "Delete Virtual Machine?"
+    }
+
+    private var deleteAlertMessage: String {
+        "\(vm.name) (\(vm.vmid)) on \(vm.node) will be permanently deleted."
+    }
+
+    private var deleteHelpText: String {
+        vm.type == "lxc" ? "Delete container" : "Delete virtual machine"
     }
 
     private func usageColor(for value: Double) -> Color {

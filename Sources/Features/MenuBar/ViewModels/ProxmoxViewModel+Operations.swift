@@ -51,6 +51,43 @@ extension ProxmoxViewModel {
         await performAction("reboot", on: vm, verifyFinalStatus: false)
     }
 
+    func deleteVM(_ vm: ProxmoxVM) async {
+        guard !vm.isRunning else {
+            errorMessage = "Stop the resource before deleting it."
+            return
+        }
+
+        guard let serverId = vm.serverId,
+              let server = settings.servers.first(where: { $0.id == serverId }) else {
+            return
+        }
+
+        processingVMIDs.insert(vm.vmid)
+        defer { processingVMIDs.remove(vm.vmid) }
+
+        do {
+            let upid = try await service.deleteVM(
+                node: vm.node,
+                vmid: vm.vmid,
+                type: vm.type,
+                url: server.url,
+                authHeader: server.authHeader
+            )
+
+            try await service.waitForTask(
+                node: vm.node,
+                upid: upid,
+                url: server.url,
+                authHeader: server.authHeader
+            )
+
+            vms.removeAll { $0.id == vm.id }
+            await loadData()
+        } catch {
+            errorMessage = "Delete failed: \(error.localizedDescription)"
+        }
+    }
+
     func openVMInBrowser(_ vm: ProxmoxVM) {
         guard let serverId = vm.serverId,
               let server = settings.servers.first(where: { $0.id == serverId }),

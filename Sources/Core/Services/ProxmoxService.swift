@@ -131,6 +131,32 @@ actor ProxmoxService {
         }
     }
 
+    func deleteVM(
+        node: String,
+        vmid: Int,
+        type: String,
+        url: String,
+        authHeader: String
+    ) async throws -> String {
+        guard let baseURL = URL(string: url) else {
+            throw ProxmoxError.invalidURL
+        }
+
+        let endpoint = baseURL.appendingPathComponent("/api2/json/nodes/\(node)/\(type)/\(vmid)")
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "DELETE"
+        request.setValue(authHeader, forHTTPHeaderField: "Authorization")
+
+        let (data, response) = try await session.data(for: request)
+        try validateHTTPResponse(response, data: data)
+
+        do {
+            return try JSONDecoder().decode(UPIDResponse.self, from: data).data
+        } catch {
+            throw ProxmoxError.decodingError(error)
+        }
+    }
+
     func waitForTask(node: String, upid: String, url: String, authHeader: String) async throws {
         guard let baseURL = URL(string: url) else {
             throw ProxmoxError.invalidURL
