@@ -1,16 +1,12 @@
-<?xml version="1.0" standalone="yes"?>
-<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>ProxmoxBar</title>
-        <item>
-            <title>3.0.2</title>
-            <pubDate>Mon, 10 Aug 2026 13:45:35 +0000</pubDate>
-            <link>https://github.com/ryzenixx/proxmoxbar-macos</link>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>3.0.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://raw.githubusercontent.com/ryzenixx/proxmoxbar-macos/main/RELEASE_NOTES.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/ryzenixx/proxmoxbar-macos/releases/download/v3.0.2/ProxmoxBar.dmg" length="3347336" type="application/octet-stream" sparkle:edSignature="zusuat8B4xoBufzkCXttfKZ40FnaS0EMAXeV8ZFNx9M2gvV8t4xe6xUEBpYiTjMLVsFwdJW4bnsVbmlKKpHjAQ=="/>
-        </item>
+        <link>https://github.com/lfatal1ty/proxmoxbar-macos/releases</link>
+        <description>Signed updates for lfatal1ty/proxmoxbar-macos</description>
     </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: pZh0V3nU+oZFEiKaXKfl3EWfxwqjTRdcaa0blu999kqEVoS0IU3pHeZKZL5HijYUR+hway2NTY9x0JROSPbqBQ==
+length: 588
+-->

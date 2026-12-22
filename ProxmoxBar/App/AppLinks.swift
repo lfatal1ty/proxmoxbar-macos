@@ -2,7 +2,7 @@ import Foundation
 
 enum AppLinks {
     static let repository = URL(
-        string: "https://github.com/ryzenixx/proxmoxbar-macos"
+        string: "https://github.com/lfatal1ty/proxmoxbar-macos"
     )
     static let issues = repository?.appending(path: "issues")
     static let support = URL(string: "https://ko-fi.com/ryzenixx")

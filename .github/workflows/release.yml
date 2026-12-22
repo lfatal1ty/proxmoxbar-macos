@@ -96,15 +96,12 @@ jobs:
           install_profile "$PP_WIDGET" WIDGET_PROFILE
 
       - name: Archive
-        env:
-          SPARKLE_PUBLIC_KEY: ${{ secrets.MACOS_SPARKLE_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           xcodebuild -project "${APP_NAME}.xcodeproj" -scheme "$APP_NAME" \
             -configuration Release -destination 'generic/platform=macOS' \
             -archivePath "${RUNNER_TEMP}/${APP_NAME}.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
-            SPARKLE_PUBLIC_ED_KEY="$SPARKLE_PUBLIC_KEY" \
             archive
 
       - name: Export Developer ID build
@@ -241,6 +238,7 @@ jobs:
               xml = xml.replace("<enclosure", tag + "\n            <enclosure", 1)
           open(path, "w").write(xml)
           PY
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | "$(dirname "$bin")/sign_update" --ed-key-file - "$assets/appcast.xml"
           cat "$assets/appcast.xml"
           shasum -a 256 "${RUNNER_TEMP}/${APP_NAME}.dmg" \
             | sed "s#${RUNNER_TEMP}/##" > "$assets/${APP_NAME}.dmg.sha256"
@@ -308,6 +306,7 @@ jobs:
           git push origin HEAD:main
 
   update-tap:
+    if: github.repository == 'ryzenixx/proxmoxbar-macos'
     name: Update the Homebrew tap
     runs-on: ubuntu-latest
     needs: publish

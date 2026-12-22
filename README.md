@@ -2,7 +2,7 @@
 
 Monitor your Proxmox VE servers and control VMs and containers from the macOS menu bar.
 
-[Mac App Store](https://apps.apple.com/app/proxmoxbar/id6800746122) · [Download DMG](https://github.com/ryzenixx/proxmoxbar-macos/releases/latest) · [Source](#build-from-source)
+[Fork releases](https://github.com/lfatal1ty/proxmoxbar-macos/releases) · [Source](#build-from-source) · [Original project](https://github.com/ryzenixx/proxmoxbar-macos)
 
 <p align="center">
   <img src=".github/assets/machines.png" alt="ProxmoxBar dashboard showing virtual machines and containers" width="320">
@@ -18,13 +18,17 @@ Monitor your Proxmox VE servers and control VMs and containers from the macOS me
 
 ## Install
 
-ProxmoxBar runs on **macOS 15 or later**. The App Store edition updates through the store. The direct download is signed and notarized and uses Sparkle for updates.
+This fork requires **macOS 15 or later**. Install its first direct Release build manually. In Settings, use **Check Now** or enable hourly Sparkle checks. Only signed releases listed in this fork's appcast are offered. Debug and App Store builds do not use Sparkle.
 
-To install the direct edition with Homebrew:
+### Publishing a local update
+
+Increase CURRENT_PROJECT_VERSION and MARKETING_VERSION in Configuration/Shared.xcconfig before building. Sign and notarize the direct build with your Apple credentials. Put only ProxmoxBar.dmg in a fresh directory. With Sparkle's tools on PATH and the fork's signing key in Keychain, run from the project root:
 
 ```sh
-brew install --cask ryzenixx/tap/proxmoxbar
+bash scripts/fork-appcast.sh /path/to/directory
 ```
+
+Upload that exact DMG to the matching GitHub release before committing appcast.xml to main. The inherited Actions release workflow separately requires a configured Xcode runner, Apple credentials and MACOS_SPARKLE_PRIVATE_KEY.
 
 ## Connect a server
 

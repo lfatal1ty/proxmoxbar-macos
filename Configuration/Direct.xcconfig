@@ -2,4 +2,4 @@
 
 CODE_SIGN_ENTITLEMENTS = ProxmoxBar/ProxmoxBar.entitlements
 INFOPLIST_FILE = Configuration/Direct-Info.plist
-SPARKLE_PUBLIC_ED_KEY =
+SPARKLE_PUBLIC_ED_KEY = OtcsEWmar0RJl3K1uDn8UyHaJNliNu2l/0FdmPduZsk=
