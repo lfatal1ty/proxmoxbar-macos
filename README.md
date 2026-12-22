@@ -1,98 +1,57 @@
 # ProxmoxBar
 
-Native macOS menu bar app for monitoring and controlling Proxmox VE resources.
+Monitor your Proxmox VE servers and control VMs and containers from the macOS menu bar.
 
-[![macOS](https://img.shields.io/badge/platform-macOS%2014%2B-000000?style=for-the-badge&logo=apple&logoColor=white)](https://www.apple.com/macos)
-[![Swift](https://img.shields.io/badge/Swift-6.2-orange?style=for-the-badge&logo=swift&logoColor=white)](https://www.swift.org/)
-[![Sparkle](https://img.shields.io/badge/Sparkle-2.9.0-blue?style=for-the-badge)](https://sparkle-project.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+[Mac App Store](https://apps.apple.com/app/proxmoxbar/id6800746122) · [Download DMG](https://github.com/ryzenixx/proxmoxbar-macos/releases/latest) · [Source](#build-from-source)
 
-## Features
+<p align="center">
+  <img src=".github/assets/machines.png" alt="ProxmoxBar dashboard showing virtual machines and containers" width="320">
+  <img src=".github/assets/storage.png" alt="ProxmoxBar storage view showing datastore usage" width="320">
+</p>
 
-- Multi-server Proxmox configuration
-- VM/LXC status, search, filtering, and quick actions
-- Datacenter resource overview (CPU, memory, storage)
-- Sparkle-based in-app updates
+## What it does
 
-## Requirements
-
-- macOS 14+
-- Proxmox VE API token
+- Switch between servers and check node health, CPU, memory and storage.
+- Search and sort VMs and containers. Start, shut down, restart, force stop or resume them from the panel.
+- Get notifications for guest and node status changes across your servers.
+- Add a desktop widget for a server, or show cluster CPU or the running guest count in the menu bar.
 
 ## Install
 
-1. Open the [latest release](https://github.com/ryzenixx/proxmoxbar-macos/releases/latest).
-2. Download `ProxmoxBar.dmg`.
-3. Drag `ProxmoxBar.app` to `/Applications`.
-4. Launch ProxmoxBar.
+ProxmoxBar runs on **macOS 15 or later**. The App Store edition updates through the store. The direct download is signed and notarized and uses Sparkle for updates.
 
-## Permissions & Security
+To install the direct edition with Homebrew:
 
-For better security, use the Principle of Least Privilege and create a restricted token for ProxmoxBar.
+```sh
+brew install --cask ryzenixx/tap/proxmoxbar
+```
 
-### 1. Create a Custom Role
+## Connect a server
 
-Go to **Datacenter** -> **Permissions** -> **Roles** and click **Create**.
+Enter your server's HTTPS address, token ID and token secret. A typical address is `https://pve.example.net:8006` and a token ID looks like `proxmoxbar@pve!menubar`. If macOS asks for local network access, allow it so the app can reach your server.
 
-- Name: `ProxmoxBar`
-- Privileges:
-  - `Datastore.Audit` (View Storage)
-  - `Pool.Audit` (View Pools and members)
-  - `SDN.Audit` (View Network)
-  - `Sys.Audit` (View Node stats)
-  - `VM.Audit` (View VMs)
-  - `VM.PowerMgmt` (Start/Stop/Reboot)
+### Create a restricted API token
 
-### 2. Create a User
+In the Proxmox VE web interface:
 
-Go to **Datacenter** -> **Permissions** -> **Users** -> **Add**.
+1. Under **Datacenter → Permissions → Roles**, create a role named `ProxmoxBar` with the privileges below.
+2. Under **Users**, create `proxmoxbar` in the Proxmox VE authentication server realm. Assign the role to that user at `/` with **Propagate** enabled.
+3. Under **API Tokens**, create a token for `proxmoxbar@pve`. With **Privilege Separation** enabled, grant the token the same role and scope. Alternatively, disable separation to inherit the dedicated user's permissions.
+4. Copy the secret when Proxmox shows it. ProxmoxBar uses the token for API requests and stores the secret in the macOS Keychain.
 
-- User name: `proxmoxbar`
-- Realm: `Proxmox VE authentication server`
-- Password: set a strong password (not used directly by the app)
+| Privilege | Used for |
+| --- | --- |
+| `VM.Audit` | Reading VM and container state |
+| `VM.PowerMgmt` | Running power actions |
+| `Sys.Audit` | Reading node status |
+| `Datastore.Audit` | Reading storage usage |
 
-### 3. Create an API Token
+### Verify the certificate
 
-Go to **Datacenter** -> **Permissions** -> **API Tokens** -> **Add**.
+A default Proxmox VE certificate is signed by the cluster's own CA. If macOS does not recognize it, ProxmoxBar shows its SHA-256 fingerprint before you connect. Compare the fingerprint with the certificate on the node you intended to add, using a trusted connection.
 
-- User: `proxmoxbar@pve`
-- Token ID: `monitor` (or any name you prefer)
-- Privilege Separation: unchecked
-- Copy the token secret now (it is shown only once)
+## Build from source
 
-### 4. Assign Permissions
+Open [ProxmoxBar.xcodeproj](ProxmoxBar.xcodeproj) in **Xcode 27 or later**, select **ProxmoxBar**, then press **⌘R**. Xcode resolves Sparkle through Swift Package Manager. Use **ProxmoxBar MAS** for the App Store build.
 
-Go to **Datacenter** -> **Permissions** -> **Add** -> **User Permission**.
-
-- Path: `/`
-- User: `proxmoxbar`
-- Role: `ProxmoxBar`
-- Propagate: checked (applies to all VMs and nodes)
-
-## Run from Source (Xcode)
-
-1. Clone the repository.
-2. Open `ProxmoxBar.xcodeproj` in Xcode.
-3. Select the `ProxmoxBar` scheme.
-4. Press `Cmd+R`.
-
-## Development
-
-Use Xcode for development and debugging.
-
-Prerequisites:
-- Xcode 26+
-
-Commands:
-- Build: `Cmd+B`
-- Run: `Cmd+R`
-- Tests: `Cmd+U`
-
-## Project Docs
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Contributing](CONTRIBUTING.md)
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Security](.github/SECURITY.md) · [MIT License](LICENSE)

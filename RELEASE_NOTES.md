@@ -1,23 +1,16 @@
-# Release Notes
+## 3.0.2
 
-## Version 2.0.5
+The dashboard uses less vertical space for its header, leaving more room for the machine and storage lists.
 
-- Unified the dashboard header background by removing the extra thin material tint in the VM/LXC resources screen.
-- Fixed the **Permission & Security** README links used in the app so they point to the correct section anchor.
+## 3.0.1
 
-## Version 2.0.4
+The widget appears in the macOS widget gallery again. Choose **Edit Widgets** on the desktop, add ProxmoxBar and select a server.
 
-- Added Apple notarization for release builds.
-- Notarization means Apple scans and approves the app, so Gatekeeper warns less and installation is smoother.
+## 3.0.0
 
-## Version 2.0.1
+Requires macOS 15 or later, including macOS 27 Golden Gate. After upgrading from 2.x, add your servers again with their addresses and API tokens.
 
-- Settings page is clearer and easier to read.
-- Added helpful subtitle for **Launch at Login**.
-- Improved spacing/alignment in the General settings area.
-
-## Version 2.0.0
-
-- Big app cleanup for better overall stability.
-- Same visual style and same core behavior.
-- Safe upgrade path for existing users (servers and settings are kept).
+- Show cluster CPU or the running guest count in the menu bar.
+- Add small or medium widgets for individual servers.
+- Receive guest and node status notifications across all configured servers.
+- See connection failures in the dashboard when cluster data cannot be refreshed.

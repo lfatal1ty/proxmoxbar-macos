@@ -1,26 +1,26 @@
+# The 2.x app, kept on disk as a reference during the rebuild and deleted at
+# the end of it. Not tracked: it is history, and git already has it.
+ProxmoxBarOld/
+
+# macOS
+.DS_Store
+
+# Xcode — per-user state: open files, breakpoints, window layout.
+# Changes every time Xcode is touched, and belongs to one machine.
+xcuserdata/
+
+# Build output
+DerivedData/
+build/
+*.hmap
+*.dSYM
+*.dSYM.zip
 
 # Swift Package Manager
 .build/
 .swiftpm/
 
-# Xcode
-*.xcodeproj
-*.xcworkspace
-xcuserdata/
-DerivedData/
-!ProxmoxBar.xcodeproj/
-!ProxmoxBar.xcodeproj/**
-!ProxmoxBar.xcodeproj/project.xcworkspace/
-!ProxmoxBar.xcodeproj/project.xcworkspace/**
-
-# macOS System
-.DS_Store
-
-# Local release artifacts
-ProxmoxBar.app/
-ProxmoxBar.dmg
-release_assets/
-release_notes.html
-sparkle_tools/
-sparkle.tar.xz
-.sparkle-key.*.pem
+# Release artefacts, produced by the packaging scripts and never committed
+*.dmg
+*.zip
+*.pkg

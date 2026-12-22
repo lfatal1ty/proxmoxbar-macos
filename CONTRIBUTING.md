@@ -1,39 +1,39 @@
 # Contributing
 
-## Prerequisites
+Open an [issue](https://github.com/ryzenixx/proxmoxbar-macos/issues) for a bug or feature request. Report vulnerabilities through the [private security channel](.github/SECURITY.md).
 
-- macOS 14+
-- Xcode 26+
-- Swift 6.2+
+## Build locally
 
-## Local Setup
+Use Xcode 27 or later. Open `ProxmoxBar.xcodeproj`, select **ProxmoxBar** and run. The dashboard demo is available before a server is configured. For networking changes, use a development Proxmox VE server with a dedicated API token.
 
-1. Clone this repository.
-2. Open `ProxmoxBar.xcodeproj` in Xcode.
-3. Select the `ProxmoxBar` scheme.
-4. Run with `Cmd+R`.
+Run the formatter check and compile both variants before opening a pull request:
 
-## Before Opening a PR
+```sh
+xcrun swift-format lint --strict --recursive ProxmoxBar ProxmoxBarWidget Shared
 
-1. Keep the change focused and scoped.
-2. In Xcode:
-   - Build with `Cmd+B`
-   - Run tests with `Cmd+U`
-3. Optional CLI equivalent:
-   - `xcodebuild -project ProxmoxBar.xcodeproj -scheme ProxmoxBar -destination 'platform=macOS' build test`
-4. Include test notes in the PR description.
+for scheme in ProxmoxBar 'ProxmoxBar MAS'; do
+  xcodebuild -project ProxmoxBar.xcodeproj -scheme "$scheme" \
+    -configuration Release -destination 'generic/platform=macOS' \
+    CODE_SIGNING_ALLOWED=NO build
+done
+```
 
-## Pull Request Guidelines
+## Project layout
 
-- Base branch: `develop`
-- Provide a clear change summary
-- Include screenshots for UI changes
-- Avoid unrelated refactors in the same PR
+| Directory | Responsibility |
+| --- | --- |
+| `ProxmoxBar/App` | App entry point, lifecycle and dependency setup |
+| `ProxmoxBar/MenuBar` | Panel, menu bar label and navigation |
+| `ProxmoxBar/Features` | Dashboard, server setup, settings and welcome |
+| `ProxmoxBar/Components` | Views reused across features |
+| `ProxmoxBar/Proxmox` | API operations, HTTP transport, models and certificate trust |
+| `ProxmoxBar/Monitoring` | Background polling, status changes and widget publishing |
+| `ProxmoxBar/Persistence` | Server configuration, preferences and Keychain |
+| `ProxmoxBar/System` | macOS integrations and Sparkle adapter |
+| `ProxmoxBar/Resources` | App icons and asset catalog |
+| `ProxmoxBarWidget` | Widget extension, configuration intent and timeline |
+| `Shared/Components` | Usage meter and percentage formatting |
+| `Shared/WidgetData` | Snapshot format and App Group storage |
+| `Configuration` | Shared and target-specific build settings and Info.plist inputs |
 
-## Project Conventions
-
-- Keep behavior stable unless the PR explicitly changes it.
-- Prefer small composable views over large files.
-- Keep feature logic in `Sources/Features/*`.
-- Keep shared services/models in `Sources/Core/*`.
-- Keep workflows deterministic and non-interactive.
+Keep pull requests focused. Describe how you verified the change and include a screenshot for visible changes. Treat stored keys and payload formats as compatibility contracts for existing installations.

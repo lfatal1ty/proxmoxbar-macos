@@ -1,37 +1,11 @@
-name: ❓ Question / Support
-description: Ask a question or get help with ProxmoxBar
-title: "[Question]: "
+name: Question
+description: Get help using ProxmoxBar
+labels: [question]
 
 body:
   - type: textarea
     attributes:
-      label: Question
-      description: What would you like to know?
-      placeholder: How do I configure the API token for my Proxmox server?
+      label: What do you need help with?
+      description: Include what you tried and the versions of ProxmoxBar and Proxmox VE, if relevant. Keep credentials out of the issue.
     validations:
       required: true
-
-  - type: textarea
-    attributes:
-      label: Context
-      description: What are you trying to achieve? What have you tried so far?
-      placeholder: |
-        I created a user in Proxmox but I'm not sure which permissions are required for the token.
-    validations:
-      required: true
-
-  - type: input
-    attributes:
-      label: ProxmoxBar Version
-      description: Which version are you using? (displayed in Settings)
-      placeholder: "1.0.7"
-    validations:
-      required: false
-
-  - type: textarea
-    attributes:
-      label: Screenshots
-      description: if helpful, add screenshots.
-      placeholder: Click on the 📎 icon to import a photo
-    validations:
-      required: false
